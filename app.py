@@ -10,7 +10,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///bank.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
-# ================= MODELS =================
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100))
@@ -37,7 +36,7 @@ class Loan(db.Model):
     applied_on = db.Column(db.DateTime, default=datetime.utcnow)
     due_date = db.Column(db.DateTime)
 
-# ================= ROUTES =================
+
 @app.route("/", methods=["GET","POST"])
 def login():
     if request.method == "POST":
@@ -63,7 +62,7 @@ def register():
         return redirect("/")
     return render_template("register.html")
 
-# ---------------- DASHBOARD ----------------
+
 @app.route("/dashboard")
 def dashboard():
     user = User.query.get(session["user_id"])
@@ -90,7 +89,7 @@ def withdraw():
         db.session.commit()
     return redirect("/dashboard")
 
-# ---------------- LOAN APPLICATION ----------------
+
 @app.route("/apply_loan", methods=["POST"])
 def apply_loan():
     user = User.query.get(session["user_id"])
@@ -127,7 +126,6 @@ def apply_loan():
         db.session.commit()
     return redirect("/dashboard")
 
-# ---------------- LOAN REPAYMENT ----------------
 @app.route("/repay_loan", methods=["POST"])
 def repay_loan():
     user = User.query.get(session["user_id"])
@@ -144,7 +142,7 @@ def repay_loan():
         db.session.commit()
     return redirect("/dashboard")
 
-# ---------------- ADMIN PANEL ----------------
+
 @app.route("/admin")
 def admin_panel():
     admin = User.query.get(session["user_id"])
@@ -159,7 +157,7 @@ def logout():
     session.clear()
     return redirect("/")
 
-# ================= RUN =================
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
